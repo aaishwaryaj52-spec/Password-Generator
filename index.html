@@ -1,20 +1,88 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Password Generator</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+
 
 <div class="container">
-    <h1>🔐 Password Generator</h1>
 
-    <input type="text" id="password" placeholder="Your Password" readonly>
+    <div class="card">
 
-    <button onclick="generatePassword()">Generate Password</button>
-    <button onclick="copyPassword()">Copy Password</button>
+        <h1><i class="fa-solid fa-lock"></i> Password Generator</h1>
+
+        <p>Create a strong and secure password instantly.</p>
+
+        <!-- Password Display -->
+        <div class="password-box">
+
+            <input
+                type="text"
+                id="password"
+                placeholder="Click Generate Password"
+                readonly>
+
+            <button class="copy-btn" onclick="copyPassword()">
+                <i class="fa-solid fa-copy"></i>
+            </button>
+
+        </div>
+
+        <!-- Password Length -->
+        <div class="option">
+
+            <label>Password Length</label>
+
+            <input
+                type="range"
+                id="length"
+                min="6"
+                max="20"
+                value="12">
+
+            <span id="lengthValue">12</span>
+
+        </div>
+
+        <!-- Options -->
+        <div class="options">
+
+            <label>
+                <input type="checkbox" id="uppercase" checked>
+                Uppercase Letters
+            </label>
+
+            <label>
+                <input type="checkbox" id="lowercase" checked>
+                Lowercase Letters
+            </label>
+
+            <label>
+                <input type="checkbox" id="numbers" checked>
+                Numbers
+            </label>
+
+            <label>
+                <input type="checkbox" id="symbols" checked>
+                Symbols
+            </label>
+
+        </div>
+
+        <!-- Password Strength -->
+        <div class="strength">
+
+            <span>Password Strength:</span>
+
+            <div class="strength-bar">
+                <div id="strength-fill"></div>
+            </div>
+
+        </div>
+
+        <!-- Generate Button -->
+        <button class="generate-btn" onclick="generatePassword()">
+            <i class="fa-solid fa-key"></i>
+            Generate Password
+        </button>
+
+    </div>
+
 </div>
 
 <script src="script.js"></script>
